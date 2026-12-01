@@ -1,51 +1,56 @@
-# Full Python lab: OpenClaw staging plugin
+# Evolutionary Coding Lab: OpenClaw Companion plugin
 
-This package is separate from the frozen mini. It stages exactly one optional
-agent tool, `evolve_python_lab`, for an owner-controlled disposable WSL
-OpenClaw profile. No service, model provider, shell tool, or extra chat command
-is registered. Target compatibility is OpenClaw 2026.7.1-2 / Node 24.15+;
-the real SDK was not available in the staging workspace.
+This optional plugin exposes one tool, `evolve_python_lab`, to an owner-controlled
+OpenClaw profile on WSL. It is separate from the frozen mini and registers no
+service, model provider, shell tool, or extra chat command. The target setup is
+OpenClaw 2026.7.1-2 and Node 24.15 or later.
 
-## Intended ordinary-language entry
+## Run the Part One repair in Companion
 
-> Build a small Python anomaly detector on the built-in synthetic data. Try
-> three generations and tell me why the winner survived.
+Use the Companion prompt in [Part One](https://lukepayne.web.app/lab/evolutionary-coding-part-1/).
+The tool has one optional argument, `task`:
 
-The tool's only argument is an optional `task`: `anomaly` (default) or
-`word-count`. It launches the reviewed Python pilot for at most eight local
-Qwen generation requests. It does not take a dataset, prompt, model identifier,
-URL, command line, workspace, or artifact destination from chat. This is one
-evolutionary run, not an equal-budget comparison.
+- `word-count-repair` starts with the known failing word counter and uses up to
+  three local Qwen proposals to fix it.
+- `word-count` and `anomaly` (the default) run the corresponding built-in
+  Python benchmark with up to eight local Qwen proposals.
 
-The reply shows each generation, parent/candidate and visible scores,
-retention, the aggregate final result if one exists, and the location of the
-private JSON report and optional winning source. Full source and raw
-diagnostics stay in `.python-lab-runs/run-*/` in the checkout, not in the
-model-facing response. Inspect the report or winning source as data rather
-than executing the candidate. Neither final-case inputs nor their labels are
-returned. If no valid candidate survives, the reply explicitly says so.
+The tool does not accept custom prompts, datasets, model identifiers, URLs,
+commands, workspaces, or output paths as tool arguments.
+
+The recorded Companion invocation used `word-count-repair`. The revision went
+from 6/7 to 7/7 on the public checks, and both versions passed 8/8 held-out
+checks. The repair reply shows the before-and-after scores and includes the
+winning Python inline only when the revision passes every held-out check
+without regressions. Full reports and a separate copy of the winning source are saved
+locally under `.python-lab-runs/run-*/`. The chat reply does not include
+held-out inputs or labels.
+
+The earlier disposable-profile staging checks were separate from that
+later, verified Companion run. To replay its recorded scores without OpenClaw,
+Ollama, or a GPU, see the [root README](../README.md#replay-the-result).
+The three-candidate run in the root README was a separate standalone demo.
 
 ## Operational boundary
 
 Keep the whole reviewed lab in a Linux-owned writable checkout, with this
 plugin directory physically inside it. The runner checks for the intended
-module there and a reviewed system Python under `/usr/bin`. It invokes only:
+module there and a reviewed system Python under `/usr/bin`. For the repair,
+it invokes:
 
 ```sh
-/usr/bin/python3 -B -E -s -m python_lab.local_ollama anomaly --run-local-model
+/usr/bin/python3 -B -E -s -m python_lab.local_ollama word-count-repair --run-local-model
 ```
 
-The command above is live inference, not the test command. Only the approved
-task token can change. The JS wrapper uses a clean environment, fixed working
-directory, no shell, one active child per plugin instance, a 12-minute process
-limit and 512 KiB output cap, and no retries. Python verifies the pinned local
-Ollama/Qwen identity and uses its existing restricted evaluator. The JS wrapper
-never evaluates source or concatenates it into commands. Do not run this
-plugin concurrently with a separate CLI pilot on the same host.
+That command runs live inference. Only the approved task token can change.
+The wrapper uses a clean environment, a fixed working directory, no shell,
+one active child per plugin instance, a 20-minute outer process timeout,
+a 512 KiB output cap, and no automatic retries. Python verifies the pinned
+local Ollama/Qwen identity and scores candidates with the restricted evaluator.
+The wrapper does not evaluate candidate source or use it in commands.
+Avoid running this plugin concurrently with a separate CLI pilot on the same host.
 
-## Verify next, without inference
-
-From the intact reviewed checkout on the authorized WSL host:
+## Verify a new WSL checkout without inference
 
 ```sh
 openclaw --version
@@ -54,16 +59,13 @@ node --test python_lab_plugin/tool.test.mjs
 (cd python_lab_plugin && openclaw plugins validate --entry ./openclaw.mjs)
 ```
 
-The offline Node test uses a mock SDK factory and injected process outputs; it
-does not spawn Python or use Ollama. The final line imports static OpenClaw
-metadata only and is the next unverified real-host check. The package uses
-the [exact tagged SDK helper](https://github.com/openclaw/openclaw/blob/v2026.7.1-2/src/plugin-sdk/tool-plugin.ts)
+The Node tests use an injected process and mock SDK; they do not run Python
+or Ollama. The last command validates the plugin entry on your OpenClaw
+installation. The package follows the [tagged SDK helper](https://github.com/openclaw/openclaw/blob/v2026.7.1-2/src/plugin-sdk/tool-plugin.ts)
 and [tagged authoring workflow](https://github.com/openclaw/openclaw/blob/v2026.7.1-2/docs/plugins/tool-plugins.md).
 
-Only after validation and separate authorization for activation and the
-local-model run: link the intact plugin path into an isolated owner-only
-profile (not a copied stand-alone package), explicitly allowlist the
-optional `evolve_python_lab` tool, and submit the example request. Confirm the
-tool receipt, the existence and contents of the generated local report, and
-the absence of raw source and final-case labels from the chat tool result.
-No profile changes or live inference were made while staging this package.
+To try live routing, link the intact plugin directory into an isolated,
+owner-only profile and explicitly allowlist `evolve_python_lab`. With the
+pinned model loaded, send the Part One prompt. Check the tool receipt and
+scores, and treat the returned code as source to inspect rather than a command
+to execute.
