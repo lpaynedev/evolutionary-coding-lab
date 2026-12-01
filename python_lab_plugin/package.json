@@ -1,0 +1,20 @@
+{
+  "name": "evolution-lab-python",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "peerDependencies": {
+    "openclaw": "2026.7.1-2"
+  },
+  "openclaw": {
+    "extensions": [
+      "./openclaw.mjs"
+    ]
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

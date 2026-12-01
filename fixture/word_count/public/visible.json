@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "cases": [
+    {"text": "", "expected": {}},
+    {"text": "   \t\n", "expected": {}},
+    {"text": "Cat, cat! DOG", "expected": {"cat": 2, "dog": 1}},
+    {"text": "re-do 2DO", "expected": {"re": 1, "do": 2}},
+    {"text": "one\ttwo\nONE", "expected": {"one": 2, "two": 1}},
+    {"text": "...100%!!!", "expected": {}}
+  ]
+}

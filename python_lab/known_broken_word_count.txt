@@ -1,0 +1,15 @@
+def count_words(text):
+    counts = {}
+    current = ""
+    for ch in text:
+        low = ch.lower()
+        if ("a" <= low <= "z"):
+            current = current + low
+        elif current != "":
+            counts[current] = counts.get(current, 0) + 1
+            current = ""
+        else:
+            current = ""
+    if current != "":
+        counts[current] = counts.get(current, 0) + 1
+    return counts

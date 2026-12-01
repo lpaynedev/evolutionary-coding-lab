@@ -1,0 +1,64 @@
+{
+  "task": "word_count",
+  "selection_rule": "Strongest visible founder with a demonstrated failure gets the repair turn; highest visible score wins, favoring a distinct revision on a tie; only then score held-out cases.",
+  "rows": [
+    {
+      "id": "A",
+      "parent": null,
+      "source": "def count_words(text):\n    counts = {}\n    word = \"\"\n    for ch in text:\n        low = ch.lower()\n        if low in \"abcdefghijklmnopqrstuvwxyz\":\n            word = word + low\n        else:\n            if word != \"\":\n                counts[word] = counts.get(word, 0) + 1\n                word = \"\"\n    if word != \"\":\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n",
+      "practice": {
+        "schema": 1,
+        "passed": 6,
+        "total": 7,
+        "accepted": false,
+        "incorrect_case_indices": [
+          6
+        ]
+      },
+      "seconds": 8.1
+    },
+    {
+      "id": "B",
+      "parent": null,
+      "source": "def count_words(text):\n    counts = {}\n    word = \"\"\n    for ch in text:\n        if ch in \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\":\n            word = word + ch.lower()\n        elif word != \"\":\n            counts[word] = counts.get(word, 0) + 1\n            word = \"\"\n        else:\n            word = \"\"\n    if word != \"\":\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n",
+      "practice": {
+        "schema": 1,
+        "passed": 7,
+        "total": 7,
+        "accepted": true,
+        "incorrect_case_indices": []
+      },
+      "seconds": 7.6
+    },
+    {
+      "id": "C",
+      "parent": "A",
+      "source": "def count_words(text):\n    counts = {}\n    word = \"\"\n    for ch in text:\n        if ch in \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\":\n            word = word + ch.lower()\n        else:\n            if word != \"\":\n                counts[word] = counts.get(word, 0) + 1\n                word = \"\"\n    if word != \"\":\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n",
+      "practice": {
+        "schema": 1,
+        "passed": 7,
+        "total": 7,
+        "accepted": true,
+        "incorrect_case_indices": []
+      },
+      "seconds": 7.5
+    }
+  ],
+  "selected_parent": "A",
+  "winner": "C",
+  "heldout": {
+    "C": {
+      "schema": 1,
+      "passed": 8,
+      "total": 8,
+      "accepted": true
+    },
+    "A": {
+      "schema": 1,
+      "passed": 8,
+      "total": 8,
+      "accepted": true
+    }
+  },
+  "winning_diff": "--- A\n+++ C\n@@ -2,9 +2,8 @@\n     counts = {}\n     word = \"\"\n     for ch in text:\n-        low = ch.lower()\n-        if low in \"abcdefghijklmnopqrstuvwxyz\":\n-            word = word + low\n+        if ch in \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\":\n+            word = word + ch.lower()\n         else:\n             if word != \"\":\n                 counts[word] = counts.get(word, 0) + 1\n"
+}

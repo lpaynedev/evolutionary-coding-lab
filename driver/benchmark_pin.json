@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "benchmark": "local-qwen-baseline",
+  "backend": "ollama",
+  "ollama_version": "0.40.18",
+  "model": "qwen3.8:27b",
+  "digest": "sha256:22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+  "quantization": "Q4_K_M",
+  "origin": "local",
+  "cloud_fallback": false,
+  "on_digest_mismatch": "refuse"
+}

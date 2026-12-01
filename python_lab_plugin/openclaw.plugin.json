@@ -1,0 +1,24 @@
+{
+  "id": "evolution-lab-python",
+  "name": "Evolution Lab Python Pilot",
+  "description": "Run the pinned local Qwen Python pilot on one approved synthetic task.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "version": "0.1.0",
+  "contracts": {
+    "tools": [
+      "evolve_python_lab"
+    ]
+  },
+  "toolMetadata": {
+    "evolve_python_lab": {
+      "optional": true
+    }
+  }
+}

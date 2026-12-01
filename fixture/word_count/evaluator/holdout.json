@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "cases": [
+    {"text": "Echo\r\nECHO\u000b\u00a0echo", "expected": {"echo": 3}},
+    {"text": "café CAFÉ cat🐈dog", "expected": {"caf": 2, "cat": 1, "dog": 1}},
+    {"text": "ok'OK_ok9ok", "expected": {"ok": 4}},
+    {"text": "wordsword WORDS word WORDSWORD", "expected": {"wordsword": 2, "words": 1, "word": 1}},
+    {"text": "Åß你好42·🙂", "expected": {}},
+    {"text": "Mix零ed   A\u0000a 00Z", "expected": {"mix": 1, "ed": 1, "a": 2, "z": 1}},
+    {"text": "aa A-aa A.A AAA", "expected": {"aa": 2, "a": 3, "aaa": 1}},
+    {"text": "XYZ\u2028xyz\u2014xYZ", "expected": {"xyz": 3}}
+  ]
+}
